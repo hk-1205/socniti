@@ -1,0 +1,21 @@
+{
+  "name": "socniti",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @socniti/frontend\" \"npm run dev --workspace @socniti/api-gateway\" \"npm run dev --workspace @socniti/auth-service\" \"npm run dev --workspace @socniti/event-service\"",
+    "dev:frontend": "npm run dev --workspace @socniti/frontend",
+    "dev:gateway": "npm run dev --workspace @socniti/api-gateway",
+    "dev:auth": "npm run dev --workspace @socniti/auth-service",
+    "dev:events": "npm run dev --workspace @socniti/event-service",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
